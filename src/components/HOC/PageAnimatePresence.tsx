@@ -6,7 +6,6 @@ import FrozenRoute from "./FrozenRoute";
 
 const PageAnimatePresence = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
-  console.log("pathname: ", pathname);
 
   return (
     <AnimatePresence>

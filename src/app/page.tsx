@@ -2,24 +2,25 @@
 import FacebookIcon from "@/components/shared/icons/FacebookIcon";
 import InstagramIcon from "@/components/shared/icons/InstagramIcon";
 import XIcon from "@/components/shared/icons/XIcon";
-import VoxelDogLoader from "@/components/shared/voxel-dog-loader";
 import WrapperPage from "@/components/shared/WrapperPage";
 import TrackPlayer from "@/components/TrackPlayer";
 import { Separator } from "@/components/ui/separator";
 import { item, wrap } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useI18n } from "@/lib/i18n";
 
-const LazyVoxelDog = dynamic(() => import("../components/shared/voxel-dog"), {
+const SNAKE_BASE =
+  "https://raw.githubusercontent.com/GodV759/GodV759/4c00477a0e898f35ab9766faed51f38d6fe3507d";
+
+const LazyGarage = dynamic(() => import("@/components/Garage"), {
   ssr: false,
-  loading: () => <VoxelDogLoader />,
+  loading: () => <div className="w-full h-[280px] md:h-[400px]" />,
 });
 
 export default function Home() {
-  const { theme } = useTheme();
-  console.log("theme", theme);
+  const { t } = useI18n();
 
   return (
     <WrapperPage className="gap-4">
@@ -32,7 +33,7 @@ export default function Home() {
       >
         <p className="text-custom-40-bold text-t-primary">Nguyễn Doanh</p>
         <p className="text-custom-sm-regular text-t-secondary tracking-wide">
-          Frontend Developer / FPS Player
+          {t.home.role}
         </p>
       </motion.div>
       <Separator />
@@ -43,10 +44,7 @@ export default function Home() {
         transition={{ duration: 0.5, delay: 0.5 }}
         className="text-t-secondary text-custom-sm-regular text-justify"
       >
-        Xin chào, mình là Doanh (haladie), Frontend Web Developer. Hiện tại mình
-        đã có 1.5 năm kinh nghiệm làm việc với nhiều dự án khác nhau và đây là
-        dự án cá nhân của mình. Mục tiêu tiếp theo của mình là Fullstack
-        Developer và xa hơn là Cloud.
+        {t.home.intro}
       </motion.p>
       <Separator className="w-[200px]" />
       <motion.ul
@@ -66,22 +64,32 @@ export default function Home() {
         </motion.li>
       </motion.ul>
       <Separator className="w-[150px]" />
-      <LazyVoxelDog />
+      <LazyGarage />
       <p className="text-custom-base-regular italic text-t-secondary">
-        Oh no! Mr. Snake eats my contributions!!!
+        {t.home.snake}
       </p>
+      {/*
+        Both versions are rendered and CSS shows the one matching the `dark`
+        class next-themes puts on <html>. Picking the src in JS goes wrong on
+        reload: the server can't know the theme, and React keeps the server's
+        src when hydrating.
+      */}
       <Image
-        src={
-          theme === "light"
-            ? "https://raw.githubusercontent.com/GodV759/GodV759/4c00477a0e898f35ab9766faed51f38d6fe3507d/github-contribution-grid-snake.svg"
-            : "https://raw.githubusercontent.com/GodV759/GodV759/4c00477a0e898f35ab9766faed51f38d6fe3507d/github-contribution-grid-snake-dark.svg"
-        }
+        src={`${SNAKE_BASE}/github-contribution-grid-snake.svg`}
         alt=""
         width={880}
         height={192}
+        className="dark:hidden"
+      />
+      <Image
+        src={`${SNAKE_BASE}/github-contribution-grid-snake-dark.svg`}
+        alt=""
+        width={880}
+        height={192}
+        className="hidden dark:block"
       />
       <p className="text-custom-base-regular italic text-t-secondary">
-        My favorite song!
+        {t.home.song}
       </p>
       <TrackPlayer />
     </WrapperPage>

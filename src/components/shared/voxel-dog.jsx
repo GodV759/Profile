@@ -79,7 +79,7 @@ const VoxelDog = () => {
         setLoading(false)
       })
         .catch((err) => {
-        console.log("3d err", err);
+        console.error("Failed to load 3D model", err);
         
       })
 

@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
 import { ModeToggle } from "../SwitchMode";
+import { LanguageToggle } from "../LanguageToggle";
+import { useI18n } from "@/lib/i18n";
 import ButtonNav from "../shared/ButtonNav";
 import HomeIcon from "../shared/icons/home";
 import PeopleIcon from "../shared/icons/people";
@@ -16,6 +18,7 @@ import clsx from "clsx";
 
 const Nav = () => {
   const pathName = usePathname();
+  const { t } = useI18n();
   const listNav = [
     {
       icon: (
@@ -23,7 +26,7 @@ const Nav = () => {
           className={clsx({ ["!text-active-icon"]: pathName === routes.home })}
         />
       ),
-      name: "Home",
+      name: t.nav.home,
       href: routes.home,
     },
     {
@@ -32,7 +35,7 @@ const Nav = () => {
           className={clsx({ ["!text-active-icon"]: pathName === routes.about })}
         />
       ),
-      name: "About Me",
+      name: t.nav.about,
       href: routes.about,
     },
     {
@@ -41,7 +44,7 @@ const Nav = () => {
           className={clsx({ ["!text-active-icon"]: pathName === routes.blog })}
         />
       ),
-      name: "My Blog",
+      name: t.nav.blog,
       href: routes.blog,
     },
     {
@@ -52,27 +55,27 @@ const Nav = () => {
           })}
         />
       ),
-      name: "My Photos",
+      name: t.nav.photos,
       href: routes.photos,
     },
     {
       icon: <FacebookIcon />,
-      name: "My Facebook",
+      name: t.nav.facebook,
       href: "https://www.facebook.com/haladie.de.kaiju/",
     },
     {
       icon: <InstagramIcon />,
-      name: "My Insta",
+      name: t.nav.instagram,
       href: "https://www.instagram.com/__haladie/",
     },
     {
       icon: <XIcon />,
-      name: "My X",
+      name: t.nav.x,
       href: "https://x.com/Haladie_dK",
     },
     {
       icon: <LinkedinIcon />,
-      name: "My LinkedIn",
+      name: t.nav.linkedin,
       href: "https://www.linkedin.com/in/doanh-nguyen-028665216/",
     },
   ];
@@ -83,6 +86,7 @@ const Nav = () => {
           <ButtonNav icon={e.icon} tooltip={e.name} key={index} href={e.href} />
         );
       })}
+      <LanguageToggle />
       <ModeToggle />
     </div>
   );
