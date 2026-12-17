@@ -1,15 +1,12 @@
-"use client";
+import type { Lang } from "./lang";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { DEFAULT_LANG, LANG_COOKIE, type Lang } from "./lang";
-
-
+// Plain data, so Server Components and client components can both import it.
 const intro = {
   en: "Hi, I'm Doanh (haladie), a Frontend Web Developer. I have 1.5 years of experience working on a variety of projects, and this is my personal one. My next goal is to become a Fullstack Developer, and further down the road, Cloud.",
   vi: "Xin chào, mình là Doanh (haladie), Frontend Web Developer. Hiện tại mình đã có 1.5 năm kinh nghiệm làm việc với nhiều dự án khác nhau và đây là dự án cá nhân của mình. Mục tiêu tiếp theo của mình là Fullstack Developer và xa hơn là Cloud.",
 };
 
-const dictionaries = {
+export const dictionaries = {
   en: {
     nav: {
       home: "Home",
@@ -21,10 +18,18 @@ const dictionaries = {
       x: "My X",
       linkedin: "My LinkedIn",
       language: "Change language",
+      label: "Main",
+      socials: "Social links",
+      theme: "Toggle theme",
+      light: "Light",
+      dark: "Dark",
+      system: "System",
     },
     home: {
       role: "Frontend Developer / FPS Player",
       intro: intro.en,
+      snakeAlt: "My GitHub contribution graph, with a snake eating the squares",
+      nowPlaying: "Album cover",
       snake: "Oh no! Mr. Snake eats my contributions!!!",
       song: "My favorite song!",
       loading3d: "Warming up the engine...",
@@ -34,6 +39,7 @@ const dictionaries = {
     about: {
       title: "About me",
       subtitle: "A small introduction, big dreams...",
+      avatarAlt: "My animated avatar",
       quote: "I used to think air was free until I bought a bag of chips",
       paragraphs: [
         intro.en,
@@ -64,6 +70,10 @@ const dictionaries = {
         link: "See my GitHub",
       },
     },
+    blog: {
+      title: "Blog",
+      subtitle: "Coming soon...",
+    },
     photos: {
       title: "Photos",
       subtitle: "A few random pictures, wandering thoughts...",
@@ -80,10 +90,18 @@ const dictionaries = {
       x: "X",
       linkedin: "LinkedIn",
       language: "Đổi ngôn ngữ",
+      label: "Điều hướng chính",
+      socials: "Mạng xã hội",
+      theme: "Đổi giao diện",
+      light: "Sáng",
+      dark: "Tối",
+      system: "Theo hệ thống",
     },
     home: {
       role: "Frontend Developer / FPS Player",
       intro: intro.vi,
+      snakeAlt: "Biểu đồ contribution GitHub của mình, với một chú rắn đang ăn các ô",
+      nowPlaying: "Ảnh bìa album",
       snake: "Ôi không! Chú rắn ăn hết contribution của mình rồi!!!",
       song: "Bài hát yêu thích của mình!",
       loading3d: "Đang khởi động máy...",
@@ -93,6 +111,7 @@ const dictionaries = {
     about: {
       title: "Về bản thân",
       subtitle: "Giới thiệu nho nhỏ, ước mơ to to...",
+      avatarAlt: "Ảnh đại diện động của mình",
       quote: "Mình đã từng nghĩ không khí là miễn phí cho đến khi mua gói bim bim",
       paragraphs: [
         intro.vi,
@@ -123,6 +142,10 @@ const dictionaries = {
         link: "Xem GitHub của mình",
       },
     },
+    blog: {
+      title: "Blog",
+      subtitle: "Sắp ra mắt...",
+    },
     photos: {
       title: "Những tấm ảnh",
       subtitle: "Vài bức hình vu vơ, thơ thẩn những suy nghĩ...",
@@ -130,43 +153,8 @@ const dictionaries = {
   },
 } satisfies Record<Lang, unknown>;
 
-type Dictionary = (typeof dictionaries)["en"];
+export type Dictionary = (typeof dictionaries)["en"];
 
-type I18nContextValue = {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-  t: Dictionary;
-};
-
-const I18nContext = createContext<I18nContextValue | null>(null);
-
-export function I18nProvider({
-  children,
-  initialLang = DEFAULT_LANG,
-}: {
-  children: React.ReactNode;
-  initialLang?: Lang;
-}) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const setLang = (next: Lang) => {
-    setLangState(next);
-    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-  };
-
-  return (
-    <I18nContext.Provider value={{ lang, setLang, t: dictionaries[lang] }}>
-      {children}
-    </I18nContext.Provider>
-  );
-}
-
-export function useI18n() {
-  const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
-  return ctx;
+export function getDictionary(lang: Lang): Dictionary {
+  return dictionaries[lang];
 }

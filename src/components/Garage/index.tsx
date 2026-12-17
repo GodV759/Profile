@@ -1,7 +1,7 @@
 "use client";
 
 import { Progress } from "@/components/ui/progress";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/provider";
 import {
   ContactShadows,
   Environment,

@@ -7,15 +7,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useI18n } from "@/lib/i18n";
+import { switchLangPath, type Lang } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/provider";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const OPTIONS = [
+const OPTIONS: { value: Lang; label: string }[] = [
   { value: "en", label: "English" },
   { value: "vi", label: "Tiếng Việt" },
-] as const;
+];
 
+/** Switches language by linking to the same page under the other language. */
 export function LanguageToggle() {
-  const { lang, setLang, t } = useI18n();
+  const { lang, t } = useI18n();
+  const pathname = usePathname();
 
   return (
     <DropdownMenu>
@@ -31,12 +36,17 @@ export function LanguageToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {OPTIONS.map((o) => (
-          <DropdownMenuItem
-            key={o.value}
-            onClick={() => setLang(o.value)}
-            className={o.value === lang ? "font-semibold" : undefined}
-          >
-            {o.label}
+          <DropdownMenuItem key={o.value} asChild>
+            <Link
+              href={switchLangPath(pathname, o.value)}
+              hrefLang={o.value}
+              lang={o.value}
+              scroll={false}
+              aria-current={o.value === lang ? "true" : undefined}
+              className={o.value === lang ? "font-semibold" : undefined}
+            >
+              {o.label}
+            </Link>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

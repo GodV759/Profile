@@ -1,19 +1,20 @@
+"use client";
+
 import clsx from "clsx";
 import { motion } from "framer-motion";
-import React from "react";
+
 const variants = {
-  hidden: { opacity: 0, x: 0, y: 0 },
-  enter: { opacity: 1, x: 0, y: 0 },
+  hidden: { opacity: 0 },
+  enter: { opacity: 1 },
 };
+
+/** The page's <main>, fading in and out on route changes. */
 export default function WrapperPage({
   children,
-  className = "",
-}: // keyAnim,
-{
+  className,
+}: {
   children: React.ReactNode;
   className?: string;
-  style?: React.CSSProperties;
-  // keyAnim: string;
 }) {
   return (
     <motion.main
@@ -23,12 +24,9 @@ export default function WrapperPage({
       animate="enter"
       transition={{ type: "linear", duration: 0.25 }}
       className={clsx(
-        "max-w-[720px] flex flex-col w-full h-full  m-auto p-4 lg:pt-20 mb-[100px]",
-        {
-          [className]: !!className,
-        }
+        "max-w-[720px] flex flex-col w-full h-full m-auto p-4 lg:pt-20 mb-[100px]",
+        className
       )}
-      // key={keyAnim}
     >
       {children}
     </motion.main>

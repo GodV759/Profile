@@ -1,7 +1,8 @@
 "use client";
 
 import { routes } from "@/lib/constants";
-import { useI18n } from "@/lib/i18n";
+import { localizedPath } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/provider";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Link from "next/link";
@@ -25,7 +26,7 @@ export default function InfoCard({
   part: PartId | null;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
 
   return (
     <AnimatePresence>
@@ -48,19 +49,19 @@ export default function InfoCard({
           >
             <X className="h-4 w-4" />
           </button>
-          <p
+          <h2
             id="garage-card-title"
             className="text-custom-base-medium text-t-primary pr-6"
           >
             {t.garage[part].title}
-          </p>
+          </h2>
           <p className="mt-1 text-xs leading-relaxed text-t-secondary">
             {t.garage[part].body}
           </p>
 
           {part === "about" && (
             <Link
-              href={routes.about}
+              href={localizedPath(lang, routes.about)}
               className="mt-3 inline-block text-xs font-medium text-t-primary underline underline-offset-4"
             >
               {t.garage.about.link} →

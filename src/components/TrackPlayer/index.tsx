@@ -1,29 +1,34 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
+
 import clsx from "clsx";
-import React, { useState } from "react";
+import Image from "next/image";
+import { useState } from "react";
 import AudioPlayer from "react-h5-audio-player";
 import "react-h5-audio-player/lib/styles.css";
 import ClientOnly from "../shared/ClienOnly";
-const TrackPlayer = () => {
+
+const COVER_URL =
+  "https://i.scdn.co/image/ab67616d0000b2737b588bf0555bde606f8b27c7";
+
+/** The favorite-song card: spinning cover art while the track plays. */
+const TrackPlayer = ({ coverAlt }: { coverAlt: string }) => {
   const [isPlay, setIsPlay] = useState(false);
   return (
-    <div className="flex w-full xs:flex-col md:flex-row gap-6 border items-center p-5 border-solid h-max border-border rounded-lg">
-      <img
-        src={"https://i.scdn.co/image/ab67616d0000b2737b588bf0555bde606f8b27c7"}
+    <article className="flex w-full xs:flex-col md:flex-row gap-6 border items-center p-5 border-solid h-max border-border rounded-lg">
+      <Image
+        src={COVER_URL}
         width={200}
         height={200}
-        alt=""
+        alt={coverAlt}
         className={clsx("rounded-full", { ["rotating-image"]: isPlay })}
       />
       <div className="w-full flex flex-col">
-        <p className="text-custom-3xl-bold text-t-primary">BAND4BAND</p>
+        <h3 className="text-custom-3xl-bold text-t-primary">BAND4BAND</h3>
         <p className="text-custom-xl-semi-bold text-t-secondary">
-          Central Cee(feat. Lil Baby)
+          Central Cee (feat. Lil Baby)
         </p>
         <ClientOnly>
           <AudioPlayer
-            //  autoPlay
             src="/tracks/BAND4BAND.mp3"
             style={{
               boxShadow: "none",
@@ -34,12 +39,12 @@ const TrackPlayer = () => {
             }}
             onPlay={() => setIsPlay(true)}
             onPause={() => setIsPlay(false)}
-            customAdditionalControls={[<div key="1" className="hidden"></div>]}
-            customVolumeControls={[<div key="1" className="hidden"></div>]}
+            customAdditionalControls={[]}
+            customVolumeControls={[]}
           />
         </ClientOnly>
       </div>
-    </div>
+    </article>
   );
 };
 

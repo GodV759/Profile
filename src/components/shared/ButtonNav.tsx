@@ -1,54 +1,70 @@
 "use client";
 
-import { motion } from "framer-motion";
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-type Props = {
-  icon: string | React.ReactNode;
-  tooltip: string;
-  href: string;
-};
+import { motion } from "framer-motion";
+import Link from "next/link";
 
-const ButtonNav = (props: Props) => {
+const TILE =
+  "flex items-center justify-center bg-icon p-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+/**
+ * One tile of the bottom nav: a Next.js <Link> for pages of this site, a plain
+ * <a> opening a new tab for other sites. The tooltip repeats its accessible name.
+ */
+const ButtonNav = ({
+  icon,
+  label,
+  href,
+  external = false,
+  current = false,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  href: string;
+  external?: boolean;
+  current?: boolean;
+}) => {
   return (
-    <TooltipProvider>
+    <motion.li
+      whileHover={{
+        marginRight: 10,
+        marginLeft: 10,
+        scale: 1.2,
+        transition: { duration: 0.2, ease: "easeInOut" },
+      }}
+      whileTap={{ scale: 0.9 }}
+      className="shrink-0"
+    >
       <Tooltip>
         <TooltipTrigger asChild>
-          <motion.div
-            whileHover={{
-              marginRight: 10,
-              marginLeft: 10,
-              scale: 1.2,
-              transition: { duration: 0.2, ease: "easeInOut" },
-            }}
-            whileTap={{ scale: 0.9 }}
-            className="flex items-center justify-center bg-icon p-4 rounded-lg"
-          >
-            <Link
-              href={props.href}
-              target={props.href.startsWith("https") ? "_blank" : "_self"}
+          {external ? (
+            <a
+              href={href}
+              target="_blank"
               rel="noopener noreferrer"
+              aria-label={label}
+              className={TILE}
             >
-              {typeof props.icon === "string" ? (
-                <Image src={props.icon} alt="" width="24" height="24" />
-              ) : (
-                props.icon
-              )}
+              {icon}
+            </a>
+          ) : (
+            <Link
+              href={href}
+              aria-label={label}
+              aria-current={current ? "page" : undefined}
+              className={TILE}
+            >
+              {icon}
             </Link>
-          </motion.div>
+          )}
         </TooltipTrigger>
-        <TooltipContent>
-          <p>{props.tooltip}</p>
-        </TooltipContent>
+        <TooltipContent>{label}</TooltipContent>
       </Tooltip>
-    </TooltipProvider>
+    </motion.li>
   );
 };
 
